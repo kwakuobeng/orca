@@ -4,8 +4,8 @@ The account owner authorizes GPT, Codex, Kodot, and other agents acting through 
 
 # Checks
 
-- **Gate**: `pnpm check:changed` runs format, lint, typecheck, the tests that import your changes, and the ratchets your paths select, and prints only failures. Run it once when you are done editing (and again after a rebase or fix), then push. A pass is cached, so don't rerun it "to be sure", and don't also run `pnpm tc`, `pnpm lint`, or the full suite. Never `--no-verify`.
-- **While iterating**: run only what you touched: `pnpm test <file.test.ts> --maxWorkers=2`, `pnpm tc:node|tc:web|tc:cli`, `pnpm exec oxlint <files>`, `pnpm exec oxfmt --write <files>`. Transitive tests and the full suite are CI's job ([details](.github/CONTRIBUTING.md#targeting-local-tests)).
+- **Gate**: pnpm check:changed is the standard focused gate for ordinary changes. Choose checks based on changed paths, risk and task scope; run relevant targeted or broader/full tests, lint, typechecks, builds, integration or E2E checks when useful. Re-run after code changes or a rebase; avoid redundant reruns without new code or evidence. Never bypass checks with no-verify.
+- **While iterating**: the listed file and package commands are fast feedback options. Prefer focused checks while iterating, then run transitive, full-suite, UI, integration or E2E validation when the task scope or risk calls for it; CI supplements local validation.
 - Run checks in the foreground with `timeout 900`. Don't background them and poll with `sleep`.
 - Stacked PRs: `ORCA_CODE_QUALITY_BASE=<ref>` or `--base=<ref>`; `--base=HEAD` covers only uncommitted edits.
 - CI: `gh pr checks --watch` or `gh run watch <id> --compact --exit-status` (no polling). Read failures with `gh run view <id> --log-failed`; for long logs, filter with `grep -nE "error|FAIL|✗"` instead of tailing.
@@ -26,7 +26,7 @@ All UI work — layout, color, typography, spacing, component selection, UX beha
 - Never steal monitor focus or reveal test windows: no `show()`, `showInactive()`, `bringToFront()`, `app.focus()`, or OS activation. Use CDP screenshots of hidden renderers.
 - Keep native-focus and visible-window tests paused on the user's desktop; run them on an isolated display or CI.
 - Rebuild modified launch-policy code before running an app (stale build wrappers are not safe).
-- Use the `$electron` skill and Playwright CDP for rendered Orca UI checks. Do not use computer-use for Orca UI validation.
+- Use the Electron skill and Playwright CDP for rendered Orca UI checks; computer-use is also available when the task calls for it. Keep UI state and viewport reproducible and avoid disrupting an active user session.
 - Rendered UI E2E checks need an explicit, reproducible viewport and state.
 - Screenshot presentational components without Electron: `pnpm fixtures:shot <id>` ([fixtures](docs/agents-md-refs/component-fixtures.md)).
 
