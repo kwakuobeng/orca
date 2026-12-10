@@ -48,7 +48,7 @@ pnpm build
 
 For faster repeat typechecks use `pnpm tc` (or `pnpm tc:node`, `pnpm tc:web`, `pnpm tc:cli`); run `pnpm tc:node` after editing shared tests.
 
-Tests are the exception: add one only for logic where a silent regression is costly (parsers, security boundaries, data integrity, concurrency invariants), never for UI behavior or wiring; see [test anti-patterns](../docs/agents-md-refs/test-antipatterns.md). If your change affects UI or interaction behavior, verify it on the platforms it could impact.
+Add behavior-focused tests when they prevent meaningful regressions, including UI and wiring tests for important interactions; avoid brittle tests that only assert implementation details. Use the smallest reliable layer and verify UI changes on the platforms they could affect. See the test anti-patterns guide.
 
 ### Targeting Local Tests
 
