@@ -14,7 +14,7 @@ The account owner authorizes GPT, Codex, Kodot, and other agents acting through 
 
 - Ensure main is always releasable
 - Never break the CI. If it's broken, merge fixes.
-- **Tests are the exception.** Prove a change by running it (app via CDP screenshot, CLI, script), not by committing a test. Commit one only for logic where a silent regression is costly: parsers/codecs/round-trips, security boundaries (escaping, path traversal, auth, crypto), persistence/migrations/data loss, concurrency or state-machine invariants, cross-platform paths. It must call real code with minimal mocks, hardcode its expectations, and fail if the fix is reverted; prefer one invariant over many examples. Never test UI behavior ("button does X"), wiring/IPC glue, mock calls, copy, constants, or timing. Critical user flows belong in the golden E2E journeys (`tests/e2e/golden-journeys`), not unit tests. Delete low-value tests you touch instead of updating them. Perf contracts: `*.performance.test.*` only ([rules](./docs/agents-md-refs/test-antipatterns.md#perf-contracts)); more in [anti-patterns](./docs/agents-md-refs/test-antipatterns.md).
+- **Tests**: Validate changed behavior by running the app and by adding/running tests as appropriate. Relevant unit, integration, UI/wiring, E2E, security, concurrency, performance, and cross-platform tests are allowed; choose coverage according to task scope and risk. Prefer real code with meaningful expected results. Run relevant targeted or full suites; CI supplements local validation. Preserve test integrity: do not fabricate passes, bypass checks, assert unstable implementation details, or use wall-clock timing as correctness evidence.
 
 # Design System
 
