@@ -1,6 +1,6 @@
 # Test anti-patterns
 
-Default to no test: prove a change by running it. The suite is deliberately small (security, wire formats, data integrity, concurrency invariants, a few golden E2E journeys); keep it that way.
+Choose tests that give direct evidence for the changed behavior and its risk. Prefer the smallest reliable layer, and add focused unit, integration, UI or E2E cases when they catch meaningful regressions. Run the targeted or full suites the task and risk call for; grow the suite when added coverage is valuable.
 
 Keep a test only if it fails when your change is reverted, its expected values are hardcoded (not computed by production code), it lives at the one cheapest layer that owns the behavior, and its size matches the change (a one-line fix gets about one case).
 
